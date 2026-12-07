@@ -1,0 +1,850 @@
+{
+  "info": {
+    "name": "BiblioREST",
+    "description": "Les 6 contraintes de REST. Lancer d'abord : node demo/server.js. Dérouler chaque dossier dans l'ordre.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "apiKey",
+      "value": "soa-groupe5"
+    }
+  ],
+  "item": [
+    {
+      "name": "Démo 1",
+      "description": "Client-Serveur et système en couches",
+      "item": [
+        {
+          "name": "1. GET /books/1 (passerelle → A)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/books/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "1"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Remise à zéro automatique au début de la démo",
+                  "pm.sendRequest({ url: pm.variables.get('base') + '/_reset', method: 'POST', header: { 'X-Api-Key': pm.variables.get('apiKey') } })"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Served-By: instance-A', () => pm.expect(pm.response.headers.get('X-Served-By')).to.eql('instance-A'))",
+                  "pm.test('Via: 1.1 passerelle-soa', () => pm.expect(pm.response.headers.get('Via')).to.eql('1.1 passerelle-soa'))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. GET /books/1 (passerelle → B)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/books/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "1"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Served-By: instance-B', () => pm.expect(pm.response.headers.get('X-Served-By')).to.eql('instance-B'))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. GET :3001/books/1 (direct sur A)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3001/books/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3001",
+              "path": [
+                "books",
+                "1"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Served-By: instance-A', () => pm.expect(pm.response.headers.get('X-Served-By')).to.eql('instance-A'))",
+                  "pm.test('pas de Via', () => pm.response.to.not.have.header('Via'))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. DELETE /books/4 sans clé",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/books/4",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "4"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 403', () => pm.response.to.have.status(403))",
+                  "pm.test('X-Served-By: passerelle', () => pm.expect(pm.response.headers.get('X-Served-By')).to.eql('passerelle'))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. DELETE /books/4 avec clé",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books/4",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "4"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 204', () => pm.response.to.have.status(204))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Démo 2",
+      "description": "Sans état",
+      "item": [
+        {
+          "name": "1. GET /books/nextBook",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/books/nextBook",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "nextBook"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Remise à zéro automatique au début de la démo",
+                  "pm.sendRequest({ url: pm.variables.get('base') + '/_reset', method: 'POST', header: { 'X-Api-Key': pm.variables.get('apiKey') } })"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Served-By: instance-A', () => pm.expect(pm.response.headers.get('X-Served-By')).to.eql('instance-A'))",
+                  "pm.test('session 9de5, livre 1', () => { pm.expect(pm.response.headers.get('Set-Cookie')).to.include('sid=9de5'); pm.expect(pm.response.json().id).to.eql(1) })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. GET /books/nextBook avec le cookie",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "sid=9de5"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books/nextBook",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "nextBook"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Served-By: instance-B', () => pm.expect(pm.response.headers.get('X-Served-By')).to.eql('instance-B'))",
+                  "pm.test('session inconnue, encore le livre 1', () => { pm.expect(pm.response.json().id).to.eql(1); pm.expect(pm.response.json().avertissement).to.include('9de5') })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. GET /books/2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/books/2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "2"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Served-By: instance-A', () => pm.expect(pm.response.headers.get('X-Served-By')).to.eql('instance-A'))",
+                  "pm.test('livre 2', () => { pm.expect(pm.response.json().id).to.eql(2) })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. GET /books/3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/books/3",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "3"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Served-By: instance-B', () => pm.expect(pm.response.headers.get('X-Served-By')).to.eql('instance-B'))",
+                  "pm.test('livre 3', () => { pm.expect(pm.response.json().id).to.eql(3) })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. GET /comptes/42 avec jeton",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer jeton-compte-42"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/comptes/42",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "comptes",
+                "42"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Served-By: instance-A', () => pm.expect(pm.response.headers.get('X-Served-By')).to.eql('instance-A'))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. GET /comptes/42 avec jeton (encore)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer jeton-compte-42"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/comptes/42",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "comptes",
+                "42"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Served-By: instance-B', () => pm.expect(pm.response.headers.get('X-Served-By')).to.eql('instance-B'))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Démo 3",
+      "description": "Mise en cache et code à la demande",
+      "item": [
+        {
+          "name": "1. GET /books (MISS)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Remise à zéro automatique au début de la démo",
+                  "pm.sendRequest({ url: pm.variables.get('base') + '/_reset', method: 'POST', header: { 'X-Api-Key': pm.variables.get('apiKey') } })"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Cache: MISS', () => pm.expect(pm.response.headers.get('X-Cache')).to.eql('MISS'))",
+                  "pm.test('Cache-Control: public, max-age=30', () => pm.expect(pm.response.headers.get('Cache-Control')).to.eql('public, max-age=30'))",
+                  "pm.test('ETag: \"livres-v1\"', () => pm.expect(pm.response.headers.get('ETag')).to.eql('\"livres-v1\"'))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. GET /books (HIT)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('X-Cache: HIT', () => pm.expect(pm.response.headers.get('X-Cache')).to.eql('HIT'))",
+                  "pm.test('en-tête Age', () => { pm.response.to.have.header('Age') })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. GET /books/3 conditionnel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "If-None-Match",
+                "value": "\"livre-3-v1\""
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books/3",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "3"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 304', () => pm.response.to.have.status(304))",
+                  "pm.test('sans corps', () => { pm.expect(pm.response.text()).to.eql('') })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. POST /books (invalide le cache)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titre\": \"Nedjma\",\n  \"auteur\": \"Kateb Yacine\",\n  \"prix\": 900\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 201', () => pm.response.to.have.status(201))",
+                  "pm.test('Location: /books/5', () => pm.expect(pm.response.headers.get('Location')).to.eql('/books/5'))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. GET /code/format-prix.js",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/code/format-prix.js",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "code",
+                "format-prix.js"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('du JavaScript', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('javascript'); pm.expect(pm.response.text()).to.include('formatPrix') })"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Démo 4",
+      "description": "Interface uniforme et HATEOAS",
+      "item": [
+        {
+          "name": "1. GET /books/2 en JSON",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books/2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "2"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Remise à zéro automatique au début de la démo",
+                  "pm.sendRequest({ url: pm.variables.get('base') + '/_reset', method: 'POST', header: { 'X-Api-Key': pm.variables.get('apiKey') } })"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('lien emprunter', () => { pm.expect(pm.response.json()._links).to.have.property('emprunter') })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. GET /books/2 en XML",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books/2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "2"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('du XML', () => { pm.expect(pm.response.text()).to.include('<livre>') })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. GET /books/2 en image/png",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "image/png"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books/2",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "2"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 406', () => pm.response.to.have.status(406))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. POST /books/2/emprunt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books/2/emprunt",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "2",
+                "emprunt"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 201', () => pm.response.to.have.status(201))",
+                  "pm.test('lien rendre', () => { pm.expect(pm.response.json()._links).to.have.property('rendre') })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. POST /books/2/emprunt (encore)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books/2/emprunt",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "2",
+                "emprunt"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 409', () => pm.response.to.have.status(409))",
+                  "pm.test('liens valides', () => { pm.expect(pm.response.json()._links).to.have.property('rendre') })"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. DELETE /books/2/emprunt",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Api-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/books/2/emprunt",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "books",
+                "2",
+                "emprunt"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('statut 200', () => pm.response.to.have.status(200))",
+                  "pm.test('retour à emprunter', () => { pm.expect(pm.response.json()._links).to.have.property('emprunter') })"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
