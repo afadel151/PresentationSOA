@@ -266,15 +266,15 @@ import { demo1 } from './components/demos.js'
 <!--
 Voici la question de cette démonstration : qui me répond ? À gauche, notre schéma. À droite, Postman.
 
-[click] Je demande le livre numéro 1. La requête passe par la passerelle et arrive sur le serveur A. Regardez l'en-tête X-Served-By : instance A. L'en-tête Via prouve qu'un intermédiaire était sur le chemin.
+[click] On demande le livre numéro 1. La requête passe par la passerelle et arrive sur le serveur A. Regardez l'en-tête X-Served-By : instance A. L'en-tête Via prouve qu'un intermédiaire était sur le chemin.
 
-[click] J'envoie exactement la même requête. Cette fois, c'est B qui répond. Pour le client, rien n'a changé : même adresse, même livre. La répartition de charge est invisible.
+[click] On envoie exactement la même requête. Cette fois, c'est B qui répond. Pour le client, rien n'a changé : même adresse, même livre. La répartition de charge est invisible.
 
-[click] Maintenant, je contourne la passerelle et j'appelle A directement. J'obtiens la même représentation, mais sans l'en-tête Via.
+[click] Maintenant, On contourne la passerelle et On appelle A directement. On obtiens la même représentation, mais sans l'en-tête Via.
 
-[click] Passons à la sécurité. Je veux supprimer le livre 4, sans clé. La réponse est 403, interdit. La requête s'arrête à la passerelle : le serveur n'a jamais été contacté.
+[click] Passons à la sécurité. On veux supprimer le livre 4, sans clé. La réponse est 403, interdit. La requête s'arrête à la passerelle : le serveur n'a jamais été contacté.
 
-[click] J'ajoute la clé dans l'en-tête X-Api-Key. La requête passe, et la réponse est 204 , sans contenu. La sécurité est gérée à un seul endroit. Je passe la parole à la partie 2.
+[click] On ajoute la clé dans l'en-tête X-Api-Key. La requête passe, et la réponse est 204 , sans contenu. La sécurité est gérée à un seul endroit. On passe la parole à la partie 2.
 -->
 
 ---
@@ -435,25 +435,25 @@ import { demo2 } from './components/demos.js'
 <!--
 Chacun de nos deux serveurs a sa propre mémoire. Nous allons voir ce que cela provoque.
 
-[click] Je demande le livre suivant. Le serveur A répond avec le livre 1 et crée une session. Il note que j'en suis au premier livre.
+[click] On demande le livre suivant. Le serveur A répond avec le livre 1 et crée une session. Il note que On en suis au premier livre.
 
-[click] Je redemande le livre suivant, 
+[click] On redemande le livre suivant, 
 avec mon cookie. 
 La passerelle m'envoie vers B, 
 qui ne connaît pas ma session. 
-Je reçois encore le livre 1 : la session est perdue. 
+On reçois encore le livre 1 : la session est perdue. 
 
 [click] Voyons la bonne méthode. 
-Je demande le livre 2 : 
+On demande le livre 2 : 
 A répond.
 
-[click] Je demande le livre 3 : 
+[click] On demande le livre 3 : 
 B répond. 
 Aucun problème, car la requête dit tout.
 
-[click] Dernier cas, mon compte bancaire. Au lieu d'une session, j'envoie un jeton dans l'en-tête Authorization. A le vérifie et répond 200.
+[click] Dernier cas, mon compte bancaire. Au lieu d'une session, On envoie un jeton dans l'en-tête Authorization. A le vérifie et répond 200.
 
-[click] Même requête : B répond 200 aussi. Aucun serveur ne devait se souvenir de moi. On peut donc en ajouter autant qu'on veut. Je passe la parole à la partie 3.
+[click] Même requête : B répond 200 aussi. Aucun serveur ne devait se souvenir de moi. On peut donc en ajouter autant qu'on veut. On passe la parole à la partie 3.
 -->
 
 ---
@@ -546,15 +546,15 @@ import { demo3 } from './components/demos.js'
 <RequestFlow v-bind="demo3" />
 
 <!--
-[click] Je demande la liste des livres. Le cache est vide, c'est un MISS. la reponse est garde 30s dans la passerelle.
+[click] On demande la liste des livres. Le cache est vide, c'est un MISS. la reponse est garde 30s dans la passerelle.
 
-[click] Je redemande la même liste. C'est un HIT : le paquet s'arrête à la passerelle. Le serveur n'a rien fait, et l'en-tête Age donne l'âge de la copie.
+[click] On redemande la même liste. C'est un HIT : le paquet s'arrête à la passerelle. Le serveur n'a rien fait, et l'en-tête Age donne l'âge de la copie.
 
-[click] Je possède déjà le livre 3. J'envoie sa version avec If-None-Match. Il n'a pas changé : réponse 304, sans aucun corps.
+[click] On possède déjà le livre 3. On envoie sa version avec If-None-Match. Il n'a pas changé : réponse 304, sans aucun corps.
 
-[click] J'ajoute un livre. Réponse 201. La passerelle comprend que sa copie de la liste est fausse, et elle l'invalide.
+[click] On ajoute un livre. Réponse 201. La passerelle comprend que sa copie de la liste est fausse, et elle l'invalide.
 
-[click] Enfin, le code à la demande. Le client affiche un prix brut, 1200. Il télécharge un petit fichier JavaScript, et le prix s'affiche proprement en dinars. Je passe la parole à la partie 4.
+[click] Enfin, le code à la demande. Le client affiche un prix brut, 1200. Il télécharge un petit fichier JavaScript, et le prix s'affiche proprement en dinars. On passe la parole à la partie 4.
 -->
 
 ---
@@ -569,6 +569,29 @@ transition: fade
 
 <!--
 Dernière partie : l'interface uniforme. L'idée est que toutes les ressources se manipulent de la même façon. Cette interface repose sur quatre sous-contraintes.
+-->
+
+---
+partie: 4
+clicks: 2
+---
+
+# La caractéristique centrale de REST
+
+Ce qui le distingue des autres styles.
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 24px; text-align: center">
+<div v-click="1" class="bloc">Interfaces spécifiques<small style="font-family: var(--slidev-code-font-family); line-height: 1.8">obtenirLivre()<br>creerEmprunt()<br>annulerCommande()</small></div>
+<div v-click="2" class="bloc" style="border-color: var(--accent)">REST : une seule interface<small style="font-family: var(--slidev-code-font-family); line-height: 1.8">GET · POST · PUT · DELETE<br>/books · /comptes<br>/commandes</small></div>
+</div>
+
+
+<!--
+Voici la caractéristique centrale de REST.
+
+[click] Dans d'autres styles, chaque service invente ses propres opérations. Obtenir un livre, créer un emprunt, annuler une commande : le client doit apprendre chaque operation.
+
+[click] Avec REST, l'interface est la même pour toutes les ressources. Ce sont les méthodes HTTP : GET, POST, PUT et DELETE. on change seulement l'adresse de resource.
 -->
 
 ---
@@ -660,17 +683,17 @@ import { demo4 } from './components/demos.js'
 <!--
 Nous allons maintenant suivre les liens.
 
-[click] Je demande le livre 2 en JSON. Je vois le livre et un lien « emprunter ».
+[click] On demande le livre 2 en JSON. On vois le livre et un lien « emprunter ».
 
-[click] Je demande la même adresse en XML. C'est le même livre, avec une autre représentation.
+[click] On demande la même adresse en XML. C'est le même livre, avec une autre représentation.
 
-[click] Je demande une image PNG. Le serveur ne sait pas la produire. Il répond 406, et le message est clair.
+[click] On demande une image PNG. Le serveur ne sait pas la produire. Il répond 406, et le message est clair.
 
-[click] J'emprunte le livre en suivant le lien, avec un POST et la clé, car la passerelle protège les écritures. Réponse 201 : le lien devient « rendre ».
+[click] On emprunte le livre en suivant le lien, avec un POST et la clé, car la passerelle protège les écritures. Réponse 201 : le lien devient « rendre ».
 
-[click] Si j'emprunte une deuxième fois, le serveur répond 409, conflit. Et il redonne les liens valides.
+[click] Si On emprunte une deuxième fois, le serveur répond 409, conflit. Et il redonne les liens valides.
 
-[click] Enfin, je rends le livre avec DELETE. Réponse 200, retour à l'état de départ.
+[click] Enfin, On rends le livre avec DELETE. Réponse 200, retour à l'état de départ.
 -->
 
 ---

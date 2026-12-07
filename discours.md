@@ -8,9 +8,9 @@
 | Partie 1 | 6 à 9 | 424 | 3 min 16 |
 | Partie 2 | 10 à 14 | 448 | 3 min 27 |
 | Partie 3 | 15 à 18 | 391 | 3 min 00 |
-| Partie 4 | 19 à 22 | 355 | 2 min 44 |
-| Conclusion | 23 à 25 | 215 | 1 min 39 |
-| **Total** | **25 slides** | **2233** | **17 min 11** |
+| Partie 4 | 19 à 23 | 417 | 3 min 12 |
+| Conclusion | 24 à 25 | 151 | 1 min 10 |
+| **Total** | **25 slides** | **2231** | **17 min 10** |
 
 Durées calculées à 130 mots par minute, hors manipulations Postman et questions.
 
@@ -509,24 +509,49 @@ Troisième partie. La requête la plus rapide est celle qui ne va pas jusqu'au s
 ## Slide 19 — Partie 4 : Interface uniforme
 **Partie :** Partie 4
 
-**Contenu à l'écran :** fond rouge, grand « 4 », titre « Interface uniforme & HATEOAS ».
+**Contenu à l'écran :** fond rouge, grand « 4 », titre « Interface uniforme & ses 4 sous contraintes ».
 
 **Animations et clics :**
 - Aucun clic ; transition en fondu.
 
 **Discours :**
 
-Dernière partie : l'interface uniforme. C'est la quatrième station, et la contrainte qui distingue le plus REST des autres styles. L'idée est que toutes les ressources se manipulent de la même façon. Un livre, un compte ou une commande : mêmes verbes, mêmes statuts, mêmes règles. Un client qui sait parler à une ressource sait donc parler à toutes. Cette interface repose sur quatre sous-contraintes.
+Dernière partie : l'interface uniforme. L'idée est que toutes les ressources se manipulent de la même façon. Cette interface repose sur quatre sous-contraintes.
 
 **Aide-mémoire :**
-- Station 4, la plus distinctive
+- Station 4 : interface uniforme
 - Toutes les ressources, même façon
 - Quatre sous-contraintes
 
-## Slide 20 — Une interface, quatre règles
+## Slide 20 — La caractéristique centrale de REST
 **Partie :** Partie 4
 
-**Contenu à l'écran :** quatre tuiles a, b, c, d, et la mention « a, b, c détaillés au Thème 6 ».
+**Contenu à l'écran :** phrase « Ce qui le distingue des autres styles ». Deux blocs : « Interfaces spécifiques » et « REST : une seule interface ».
+
+**Animations et clics :**
+- Clic 1 : les interfaces spécifiques, une opération par besoin.
+- Clic 2 : l'interface REST, les mêmes méthodes HTTP partout.
+- Clic 3 : « Généralisée », « Découplée », « Basée sur HTTP ».
+
+**Discours :**
+
+**À l’affichage :** Voici la caractéristique centrale de REST, celle qui le distingue des autres styles : une interface généralisée et découplée, basée sur HTTP.
+
+**Clic 1 :** Dans d'autres styles, chaque service invente ses propres opérations. Obtenir un livre, créer un emprunt, annuler une commande : le client doit apprendre chacune d'elles.
+
+**Clic 2 :** Avec REST, l'interface est la même pour toutes les ressources. Ce sont les méthodes HTTP : GET, POST, PUT et DELETE. Seule l'adresse de la ressource change.
+
+**Clic 3 :** Elle est généralisée, car elle vaut pour tout. Elle est découplée, car le client ne dépend pas du code du serveur. Chacun évolue de son côté. Cette interface repose sur quatre règles.
+
+**Aide-mémoire :**
+- Ce qui distingue REST
+- Mêmes méthodes HTTP pour tout
+- Généralisée et découplée
+
+## Slide 21 — Une interface, quatre règles
+**Partie :** Partie 4
+
+**Contenu à l'écran :** quatre tuiles a, b, c, d.
 
 **Animations et clics :**
 - Clic 1 : a, identification des ressources.
@@ -554,7 +579,7 @@ Dernière partie : l'interface uniforme. C'est la quatrième station, et la cont
 - Thème 6 détaille a, b, c
 - Simple et découplé, moins optimal
 
-## Slide 21 — Les liens changent avec l'état
+## Slide 22 — Les liens changent avec l'état
 **Partie :** Partie 4
 
 **Contenu à l'écran :** le JSON du livre 2, disponible, avec le lien « emprunter ».
@@ -576,7 +601,7 @@ Dernière partie : l'interface uniforme. C'est la quatrième station, et la cont
 - Emprunté : lien « rendre »
 - Comme les liens d'une page web
 
-## Slide 22 — Démo 4 : Suivre les liens
+## Slide 23 — Démo 4 : Suivre les liens
 **Partie :** Partie 4
 
 **Contenu à l'écran :** schéma Client, Passerelle, Serveur en haut ; dessous, une carte qui affiche la représentation reçue ; panneau Postman à droite.
@@ -611,7 +636,7 @@ Dernière partie : l'interface uniforme. C'est la quatrième station, et la cont
 - DELETE : retour au départ
 - Passer à la conclusion
 
-## Slide 23 — Une contrainte, un gain, un prix
+## Slide 24 — Une contrainte, un gain, un prix
 **Partie :** Conclusion
 
 **Contenu à l'écran :** tableau à trois colonnes : contrainte, gain, prix.
@@ -639,22 +664,6 @@ Dernière partie : l'interface uniforme. C'est la quatrième station, et la cont
 - Lire gain puis prix, ligne par ligne
 - Aucune contrainte n'est gratuite
 - REST : des compromis choisis
-
-## Slide 24 — La suite
-**Partie :** Conclusion
-
-**Contenu à l'écran :** « Thème 4 : pourquoi. Nous : quoi. Thème 6 : comment. »
-
-**Animations et clics :**
-- Aucun clic.
-
-**Discours :**
-
-Pour finir, replaçons notre travail dans l'ensemble. Le thème 4 a répondu à « pourquoi » : REST est un style construit à partir de contraintes. Nous avons répondu à « quoi » : voici les six contraintes, avec ce qu'elles apportent et ce qu'elles coûtent. Le thème 6 répondra à « comment » : les ressources, les URI, les verbes HTTP et les représentations. Vous y verrez notre interface uniforme appliquée concrètement.
-
-**Aide-mémoire :**
-- Pourquoi, quoi, comment
-- Thème 6 : interface uniforme en pratique
 
 ## Slide 25 — Merci, des questions ?
 **Partie :** Conclusion
